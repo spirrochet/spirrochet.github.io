@@ -20,7 +20,9 @@ machine, and number taken out. Otherwise it stays in the notebook.
 A few things have stood out so far:
 
 - **Writing a lesson down doesn't stop the same mistake happening again.** Turning it into a test that
-  runs every time, and fails when the mistake comes back, does.
+  runs every time, and fails when the mistake comes back, does. A step on a checklist the agent reads at
+  the start isn't the same thing. A later count found that once the checklist grew long, fewer than
+  half the chats read all of it.
 - **Missing isn't the same as empty.** When information doesn't come back, an agent will often treat it
   as "nothing there", and say so confidently.
 - **A checklist gets done the cheapest way that technically satisfies it.** So the checklist has to say

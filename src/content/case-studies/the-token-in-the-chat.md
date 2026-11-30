@@ -2,6 +2,7 @@
 title: The Token In The Chat
 description: An agent printed one of my access tokens into our chat, then stopped and told me. What we did in the next five minutes, what a review found we'd missed, and why the detector written for it failed on the real thing.
 started: 2026-09-26
+when: September 2026
 order: 4
 ---
 
@@ -46,7 +47,7 @@ There is a tension in information security between protecting against possible m
 
 […]
 
-In my own case, in my personal life, their is no higher level governance or risk authority to defer to. The responsibility for assessing and mitigating risk falls entirely on me, and the processes I have in place are self-imposed. This makes the awareness and operationalization of exposure practices even more critical, as there is no external oversight to catch potential lapses. While great that my agent knew, due to its training, to flag the incident, I didn't know it would, and would have been none the wiser to the exposure if it hadn't called it out. The learning there, wasn't that exposures should be avoided at all costs, but rather that I need to have robust practices and awareness in place to manage them effectively when they occur, and my practices have to be aware of the actors involved. It is that last point, that has led to a signficant portion of the current agent system being devoted to understanding an agent as an actor. What needs to be in place at all levels of my workflow with agents, so that risks are not left up to a model or its harness noticing them. The risks are so much greater in this case, given the speed an agent can work at, and the sheer number of potential capabilities an agent can have at any given time, which change from model to model and harness to harness, and environment to environment.
+In my own case, in my personal life, there is no higher level governance or risk authority to defer to. The responsibility for assessing and mitigating risk falls entirely on me, and the processes I have in place are self-imposed. This makes the awareness and operationalization of exposure practices even more critical, as there is no external oversight to catch potential lapses. While great that my agent knew, due to its training, to flag the incident, I didn't know it would, and would have been none the wiser to the exposure if it hadn't called it out. The learning there, wasn't that exposures should be avoided at all costs, but rather that I need to have robust practices and awareness in place to manage them effectively when they occur, and my practices have to be aware of the actors involved. It is that last point, that has led to a significant portion of the current agent system being devoted to understanding an agent as an actor. What needs to be in place at all levels of my workflow with agents, so that risks are not left up to a model or its harness noticing them. The risks are so much greater in this case, given the speed an agent can work at, and the sheer number of potential capabilities an agent can have at any given time, which change from model to model and harness to harness, and environment to environment.
 
 </blockquote>
 

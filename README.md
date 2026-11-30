@@ -126,11 +126,13 @@ packages, three days at the earliest after a release. The same `build` and
 - **Out of date with `main`:** Dependabot rebases its own branch while nobody
   else has pushed to it. A comment of `@dependabot rebase` asks for one now;
   `@dependabot recreate` rebuilds the pull request from scratch.
-- **A Playwright update fails `test`:** expected. The tests run in Playwright's
+- **Playwright is not updated by Dependabot.** The tests run in Playwright's
   own image, whose tag in `.github/workflows/deploy.yml` must match
-  `@playwright/test` in `package.json`, and Dependabot raises the package
-  alone. Update the package, the lock file, the workflow's image, and the dev
-  container's browser in one change.
+  `@playwright/test` in `package.json`. Dependabot raises the package alone,
+  and that pull request can't pass `test`, so `.github/dependabot.yml` ignores
+  the package. Update it by hand, in one change: the package, the lock file,
+  the workflow's image, and the dev container's browser. Nothing prompts for
+  this; check Playwright's releases when the other updates come in.
 - **Not wanted:** close it with a comment. The pull request's own description
   lists the commands Dependabot accepts for ignoring a version or a dependency.
 

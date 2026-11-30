@@ -2,6 +2,7 @@
 title: Agent Work Tracking
 description: A laboratory that records every session with an AI coding agent, to learn from evidence what works.
 started: 2026-09-05
+when: since September 2026
 order: 1
 ---
 
@@ -47,6 +48,17 @@ that runs fails loudly. A lesson is now only considered finished when it
 has become one of three things: an automated check, a step read at a
 forced moment such as session start, or a structural change that makes the
 failure impossible.
+
+**A correction, from November 2026.** The second of those three is weaker
+than it reads. A monthly review counted how often the file that holds those
+session-start steps was read in full: in 16 of 20 chats through October 11,
+and in 6 of 16 after that, as the file grew by about a third. One harness's
+file-reading tool cuts a long file off at a size limit. It cut this one in 5
+chats, and in 3 of them the agent didn't read on. So a step "read at a forced
+moment" is only read if the file it sits in is still read whole. The moment forces a
+file to be opened. It doesn't force every line to be read. Of the three, only
+the automated check and the structural change work without an agent's
+attention, and I haven't fixed the file yet.
 
 ### A Missing Field Is Not An Empty Field
 
