@@ -18,3 +18,9 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # The tests run in Playwright's own image, and its tag in
+      # .github/workflows/deploy.yml must match this package's version. A pull
+      # request that raises the package alone can't pass, so Playwright is
+      # updated by hand, in one change. See the README, Dependency Updates.
+      - dependency-name: '@playwright/test'

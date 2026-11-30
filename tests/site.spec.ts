@@ -5,6 +5,32 @@ import { statSync } from 'node:fs';
 const SITE = 'https://spirrochet.github.io';
 const AGENT_WORDING = 'Written with an AI agent; every claim reviewed by me';
 
+// When a case study's text last changed: the newest commit that changed the
+// file below its frontmatter. A commit that touched only the frontmatter
+// doesn't count. Worked out here on its own, apart from the site's helper,
+// so the test checks the page against git and not against the code it tests.
+function newestTextChange(file: string): string {
+  const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const text = (revision: string) => git('show', `${revision}:${file}`).replace(/^---\n[\s\S]*?\n---\n/, '');
+  let commits: string[] = [];
+  try {
+    commits = git('log', '--format=%H %cs', '--', file).trim().split('\n').filter(Boolean);
+  } catch {
+    // No git, or no history: the file's own date, below.
+  }
+  for (const commit of commits) {
+    const [hash, date] = commit.split(' ');
+    let before: string | undefined;
+    try {
+      before = text(`${hash}^`);
+    } catch {
+      before = undefined; // The commit that added the file.
+    }
+    if (before === undefined || before !== text(hash)) return date;
+  }
+  return statSync(file).mtime.toISOString().slice(0, 10);
+}
+
 async function crawl(page: Page): Promise<string[]> {
   const seen = new Set<string>();
   const queue = ['/'];
@@ -102,7 +128,7 @@ test('the technical index lists every case study', async ({ page }) => {
   await expect(page.locator('#case-studies li')).toHaveCount(4);
 });
 
-test('a case study says when it was last updated, from its file, and prints no status', async ({ page }) => {
+test('a case study says when its text was last updated, and prints no status', async ({ page }) => {
   await page.goto('/technical/');
   const links = await page.locator('#case-studies li a').evaluateAll((anchors) => anchors.map((a) => a.getAttribute('href')!));
   expect(links.length).toBeGreaterThanOrEqual(4);
@@ -111,10 +137,10 @@ test('a case study says when it was last updated, from its file, and prints no s
     const eyebrow = page.locator('article .eyebrow');
     await expect(eyebrow, `${href} prints no status`).not.toContainText(/in progress|complete/i);
     await expect(eyebrow, `${href} says when it was last updated`).toContainText('last updated');
+    await expect(eyebrow, `${href} says when it happened, with no verb`).toContainText(/Case study · (since )?[A-Z][a-z]+ \d{4} · last updated/);
+    await expect(eyebrow, `${href} no longer says "started"`).not.toContainText('started');
     const file = `src/content/case-studies/${href.split('/').filter(Boolean).pop()}.md`;
-    const committed = execFileSync('git', ['log', '-1', '--format=%cs', '--', file], { encoding: 'utf8' }).trim();
-    const expected = committed || statSync(file).mtime.toISOString().slice(0, 10);
-    await expect(eyebrow.locator('time'), `${href} shows its file's newest date`).toHaveAttribute('datetime', expected);
+    await expect(eyebrow.locator('time'), `${href} shows when its text last changed`).toHaveAttribute('datetime', newestTextChange(file));
   }
 });
 

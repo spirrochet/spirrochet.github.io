@@ -8,7 +8,11 @@ const caseStudies = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().min(40),
+    // The day the events the study tells began. Kept as data; not printed.
     started: z.coerce.date(),
+    // When it happened, as the page says it, written by hand: "September 2026",
+    // or "since September 2026" for something still running.
+    when: z.string().regex(/^(since )?[A-Z][a-z]+ \d{4}$/),
     order: z.number().int(),
   }),
 });
