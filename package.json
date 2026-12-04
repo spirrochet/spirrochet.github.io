@@ -14,7 +14,7 @@
     "uat": "astro build && astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1"
